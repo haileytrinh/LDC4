@@ -5,6 +5,13 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_icfi2"]
 
+[sub_resource type="Gradient" id="Gradient_5ltu8"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x6ecg"]
+gradient = SubResource("Gradient_5ltu8")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
 [node name="Fire" type="Node2D" unique_id=520020536]
 script = ExtResource("1_5ltu8")
 
@@ -18,3 +25,8 @@ texture = ExtResource("2_x6ecg")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker" unique_id=732022415]
 scale = Vector2(5, 5)
 shape = SubResource("RectangleShape2D_icfi2")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=676190731]
+color = Color(1, 0.76737565, 0.5370987, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_x6ecg")

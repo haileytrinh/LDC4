@@ -1,19 +1,42 @@
 [gd_scene format=3 uid="uid://3n88h5h2upgn"]
 
 [ext_resource type="Script" uid="uid://c1mvv0vnj7hca" path="res://lantern.gd" id="1_aeluj"]
-[ext_resource type="Texture2D" uid="uid://brwr2bvfp5lh2" path="res://icon.svg" id="2_s57vn"]
+[ext_resource type="Texture2D" uid="uid://cly6q6bgl2p48" path="res://art/lantern_out.png" id="2_s57vn"]
+[ext_resource type="Texture2D" uid="uid://bjr7te45gqb35" path="res://art/lantern_lit.png" id="3_y7vr3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7vr3"]
+size = Vector2(10.41667, 16.875)
+
+[sub_resource type="Gradient" id="Gradient_aeluj"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.34901962, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s57vn"]
+gradient = SubResource("Gradient_aeluj")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Lantern" type="Area2D" unique_id=419049589]
-modulate = Color(0.99999994, 0.32323506, 0.08927045, 1)
 scale = Vector2(0.8, 0.8)
 collision_mask = 6
 script = ExtResource("1_aeluj")
+out_texture = ExtResource("2_s57vn")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1363688800]
-texture = ExtResource("2_s57vn")
+self_modulate = Color(1, 0.32156864, 0.09019608, 1)
+scale = Vector2(4, 4)
+texture = ExtResource("3_y7vr3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=667779603]
-scale = Vector2(6, 6)
+position = Vector2(2.9802317e-07, -9.374991)
+scale = Vector2(5.999998, 5.999998)
 shape = SubResource("RectangleShape2D_y7vr3")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1497237558]
+color = Color(1, 0.86504203, 0.64995646, 1)
+energy = 1.1
+texture = SubResource("GradientTexture2D_s57vn")
+texture_scale = 3.5

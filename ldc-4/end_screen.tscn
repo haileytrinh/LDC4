@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://cbyeesjsrrikg"]
+
+[ext_resource type="Script" uid="uid://co27exwkwmte3" path="res://end_screen.gd" id="1_end"]
+[ext_resource type="Texture2D" uid="uid://bpna1ttalrni3" path="res://Pixel Crawler - Free Pack/Environment/Props/Static/Meat.png" id="2_abjgy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_end"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xu7hh"]
+texture = ExtResource("2_abjgy")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_pmjk2"]
+sources/0 = SubResource("TileSetAtlasSource_xu7hh")
+
+[node name="EndScreen" type="Control" unique_id=495996858]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_end")
+
+[node name="Background" type="ColorRect" parent="." unique_id=582274296]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Center" type="VBoxContainer" parent="." unique_id=658919548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -171.0
+offset_right = 400.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Thanks" type="Label" parent="Center" unique_id=1237109578]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.93, 0.78, 1)
+theme_override_font_sizes/font_size = 72
+text = "Thank you for playing!"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center" unique_id=1225949510]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="ReturnButton" type="Button" parent="Center" unique_id=1322051394]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.98, 0.93, 0.78, 1)
+theme_override_colors/font_focus_color = Color(1, 0.8, 0.3, 1)
+theme_override_colors/font_hover_color = Color(1, 0.8, 0.3, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_end")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_end")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_end")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_end")
+text = "> Return to Title <"
+
+[node name="Sprite2D" type="TileMapLayer" parent="Center" unique_id=110627346]
+position = Vector2(335, 331)
+scale = Vector2(5, 5)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3, 0, 4, 0, 0, 0)
+tile_set = SubResource("TileSet_pmjk2")
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1181637559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

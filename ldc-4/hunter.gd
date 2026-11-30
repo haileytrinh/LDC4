@@ -10,7 +10,7 @@ enum State { PATROL, INVESTIGATE, CHASE, RETURN, STUNNED }
 @export_group("Patrol")
 ## A Node2D whose Marker2D children are the patrol points, in order.
 @export var waypoint_parent: Node2D
-@export var patrol_speed := 90.0
+@export var patrol_speed := 140.0
 @export var pause_time := 4.0
 ## false = loop around the points, true = walk to the end and back again
 @export var ping_pong := true
@@ -45,6 +45,14 @@ enum State { PATROL, INVESTIGATE, CHASE, RETURN, STUNNED }
 @export var investigate_speed := 110.0
 @export var investigate_wait := 4.0
 
+@export_group("Alarm")
+## Watchtower hunter: raises the alarm instead of chasing the wolf
+@export var is_spotter := false
+## Seconds before a spotter can raise the alarm again
+@export var alarm_cooldown := 4.0
+## Set false for hunters who hold their post when the tower raises the alarm (the exit guard)
+@export var heeds_alarm := true
+
 var state := State.PATROL
 var facing := Vector2.RIGHT
 var is_guard := false
@@ -68,9 +76,16 @@ var pause_angle := 0.0
 var wait_total := 1.0
 var start_facing := Vector2.RIGHT
 var guard_t := 0.0
+var alarm_left := 0.0
+var tracking := false          # true while the tower is following the wolf
+var last_seen_pos := Vector2.ZERO
+var lost_time := 0.0
+@onready var anim: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 @onready var alert: Label = get_node_or_null("Alert")
 @onready var nav: NavigationAgent2D = get_node_or_null("NavAgent")
 var last_nav_target := Vector2.INF
+var stuck_t := 0.0
+var caught_wolf := false   # frozen after a catch: idle, not the dead pose
 
 
 func _ready() -> void:
@@ -94,6 +109,7 @@ func _physics_process(delta: float) -> void:
 	if state != State.STUNNED and wolf and global_position.distance_to(wolf.global_position) <= catch_distance:
 		velocity = Vector2.ZERO
 		caught_player.emit()
+		caught_wolf = true
 		state = State.STUNNED
 		stun_left = 999.0
 		return
@@ -105,23 +121,65 @@ func _physics_process(delta: float) -> void:
 		State.RETURN: _return(delta)
 		State.STUNNED: _stunned(delta)
 
+	var wanted := velocity
 	move_and_slide()
+	_check_stuck(wanted, delta)
 
 	# Turn smoothly toward the direction of travel
 	if velocity.length() > 1.0:
 		facing = Vector2.from_angle(lerp_angle(facing.angle(), velocity.angle(), 10.0 * delta))
 
 
+## If he is trying to walk but barely moving (jammed on a wall corner), re-plan the path
+## and nudge him away from whatever he is touching.
+func _check_stuck(wanted: Vector2, delta: float) -> void:
+	if wanted.length() > 20.0 and get_real_velocity().length() < wanted.length() * 0.3:
+		stuck_t += delta
+	else:
+		stuck_t = 0.0
+		return
+	if stuck_t > 0.4:
+		stuck_t = 0.0
+		last_nav_target = Vector2.INF   # forces a fresh path request
+		if get_slide_collision_count() > 0:
+			global_position += get_slide_collision(0).get_normal() * 12.0
+
+
 func _process(_delta: float) -> void:
 	queue_redraw()
-	if has_node("Sprite2D"):
+	if anim:
+		anim.flip_h = facing.x < 0.0
+		var moving := velocity.length() > 5.0
+		if state == State.STUNNED and caught_wolf:
+			_play("Idle")   # he caught the wolf: stand there, don't fall over
+		elif state == State.STUNNED:
+			_play("Dead")   # pinned by a bear trap
+		elif state == State.CHASE and moving:
+			_play("Run")
+		else:
+			_play("Walk" if moving else "Idle")
+	elif has_node("Sprite2D"):
 		$Sprite2D.flip_h = facing.x < 0.0
 	_update_alert()
+
+
+## Plays an animation if it exists, so missing frames never throw errors
+func _play(anim_name: StringName) -> void:
+	if anim.sprite_frames == null or not anim.sprite_frames.has_animation(anim_name):
+		return
+	if anim.animation != anim_name:
+		anim.play(anim_name)
+	elif not anim.is_playing() and anim.sprite_frames.get_animation_loop(anim_name):
+		# Only restart animations that are meant to loop. "Dead" has Loop off, so once it
+		# finishes it stays on its last frame instead of being restarted every frame.
+		anim.play(anim_name)
 
 # states ----------------------------------------------------------------
 
 func _patrol(delta: float) -> void:
-	if _check_for_wolf(delta):
+	if is_spotter:
+		_spot(delta)
+	elif _check_for_wolf(delta):
 		return
 	if is_guard:
 		_guard_watch(delta)
@@ -168,6 +226,7 @@ func _chase(delta: float) -> void:
 	if wolf and global_position.distance_to(wolf.global_position) <= catch_distance:
 		velocity = Vector2.ZERO
 		caught_player.emit()
+		caught_wolf = true
 		# Freeze in place until the level calls reset()
 		state = State.STUNNED
 		stun_left = 999.0
@@ -183,9 +242,9 @@ func _return(delta: float) -> void:
 
 func _stunned(delta: float) -> void:
 	velocity = Vector2.ZERO
-	stun_left -= delta
-	if stun_left <= 0.0:
-		_begin_return()
+	#stun_left -= delta
+	#if stun_left <= 0.0:
+		#_begin_return()
 
 
 # public ----------------------------------------------------------------
@@ -198,6 +257,17 @@ func investigate(pos: Vector2) -> void:
 	investigate_target = pos
 	arrived = false
 	state = State.INVESTIGATE
+
+
+## Called by the watchtower alarm: drop whatever he was doing and run to where the wolf was
+## seen. If he is already chasing, just refresh the target. Stunned hunters ignore it.
+func alarm_chase(pos: Vector2) -> void:
+	if state == State.STUNNED:
+		return
+	last_seen = pos
+	lose_left = lose_time
+	seen_time = 0.0
+	state = State.CHASE
 
 
 ## Called by traps. Pass a huge number for a permanent catch.
@@ -219,6 +289,12 @@ func reset() -> void:
 	arrived = false
 	state = State.PATROL
 	guard_t = 0.0
+	alarm_left = 0.0
+	tracking = false
+	seen_time = 0.0
+	lost_time = 0.0
+	stuck_t = 0.0
+	caught_wolf = false
 
 
 # helpers ----------------------------------------------------------------
@@ -238,6 +314,34 @@ func _guard_watch(delta: float) -> void:
 	# Easing toward the target means he swings smoothly back into the sweep after a chase
 	facing = Vector2.from_angle(lerp_angle(facing.angle(), target, 10.0 * delta))
 
+## Watchtower behaviour: never chases. Alerts the other hunters to where the wolf is
+## while it is in view, then sends one last alert to the last place it was seen.
+func _spot(delta: float) -> void:
+	alarm_left = maxf(alarm_left - delta, 0.0)
+	if _can_see_wolf():
+		lost_time = 0.0
+		last_seen_pos = wolf.global_position
+		seen_time += delta
+		if seen_time >= notice_time and alarm_left <= 0.0:
+			_raise_alarm(last_seen_pos)
+			alarm_left = alarm_cooldown
+			tracking = true
+	else:
+		seen_time = 0.0
+		if tracking:
+			lost_time += delta
+			if lost_time >= 0.5:
+				tracking = false
+				_raise_alarm(last_seen_pos)
+
+
+func _raise_alarm(pos: Vector2) -> void:
+	# TODO: play alarm horn sound here
+	for other in get_tree().get_nodes_in_group("hunters"):
+		if other != self and other.heeds_alarm:
+			other.alarm_chase(pos)
+
+
 ## Walks toward a point, going around walls. Returns true once there.
 func _move_to(target: Vector2, speed: float) -> bool:
 	var dest := target
@@ -247,6 +351,8 @@ func _move_to(target: Vector2, speed: float) -> bool:
 			nav.target_position = target
 			last_nav_target = target
 		if nav.is_navigation_finished():
+			if global_position.distance_to(target) > 60.0:
+				push_warning("%s: navmesh has no path to %s (re-bake the NavigationRegion2D?)" % [name, target])
 			velocity = Vector2.ZERO
 			last_nav_target = Vector2.INF  # allows the same target to be used again
 			return true
@@ -349,6 +455,9 @@ func _update_alert() -> void:
 			alert.visible = false
 
 func _draw() -> void:
+	# Undo this node's scale so the cone is always vision_range long in world pixels.
+	# (The watchtower hunter is squashed to y-scale 0.48, which shrank its cone to 48%.)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0 / scale.x, 1.0 / scale.y))
 	var half_cone := deg_to_rad(vision_angle) * 0.5
 	var points := PackedVector2Array([Vector2.ZERO])
 	var steps := 12

@@ -15,6 +15,7 @@ func _physics_process(_delta):
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = dir * speed
 	move_and_slide()
+	_update_sprite()
 
 func _unhandled_input(event):
 	if frozen:
@@ -24,3 +25,14 @@ func _unhandled_input(event):
 			if area.has_method("interact"):
 				area.interact()
 				break
+
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func _update_sprite() -> void:
+	if velocity.length() > 5.0:
+		anim.play("Run")
+		if absf(velocity.x) > 5.0:
+			anim.flip_h = velocity.x < 0.0
+	else:
+		anim.play("Idle")

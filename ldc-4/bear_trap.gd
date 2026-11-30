@@ -6,12 +6,18 @@ extends Area2D
 ## Placeholder visuals: tints the Sprite2D. Swap for frames once real art is in.
 @export var armed_color := Color(0.85, 0.85, 0.9)
 @export var sprung_color := Color(0.4, 0.4, 0.45)
+@export var out_texture: Texture2D
 
-var armed := true
+@export var armed := true
+
+
+var armed_texture: Texture2D
 
 
 func _ready() -> void:
 	add_to_group("resettable")
+	if has_node("Sprite2D"):
+		armed_texture = $Sprite2D.texture
 	body_entered.connect(_on_body_entered)
 	_show_state()
 
@@ -50,3 +56,8 @@ func reset() -> void:
 func _show_state() -> void:
 	if has_node("Sprite2D"):
 		$Sprite2D.modulate = armed_color if armed else sprung_color
+		# Sprung = dead state: swap to the sprung art if there is any, always darken it
+		if armed:
+			$Sprite2D.texture = armed_texture
+		elif out_texture:
+			$Sprite2D.texture = out_texture

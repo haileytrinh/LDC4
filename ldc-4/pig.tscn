@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://bli54ta05yxto"]
+
+[ext_resource type="Texture2D" uid="uid://b3rxrwj4vdbag" path="res://art/pigs.png" id="1_f6dcl"]
+[ext_resource type="Script" path="res://pig.gd" id="2_pigscript"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv4ua"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2hyi"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abgp3"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bna2k"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw0hm"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpr0g"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egsq2"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxc53"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rhrl"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2fv4"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvsfx"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_of8i3"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(0, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2mxg"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(32, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3vgx"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(64, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb80a"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(96, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcxra"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(128, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cugeb"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(160, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_big_awake_0"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_big_awake_1"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_big_awake_2"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_big_awake_3"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_big_awake_4"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_small_awake_0"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_small_awake_1"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(32, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_small_awake_2"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(64, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_small_awake_3"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(96, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_small_awake_4"]
+atlas = ExtResource("1_f6dcl")
+region = Rect2(128, 320, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vl8cx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv4ua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2hyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abgp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bna2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw0hm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpr0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egsq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxc53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7rhrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2fv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dvsfx")
+}],
+"loop": true,
+"name": &"Big",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_of8i3")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_n2mxg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3vgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb80a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcxra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cugeb")
+}],
+"loop": true,
+"name": &"Small",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_big_awake_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_big_awake_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_big_awake_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_big_awake_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_big_awake_4")
+}],
+"loop": true,
+"name": &"Big_Awake",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_small_awake_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_small_awake_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_small_awake_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_small_awake_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_small_awake_4")
+}],
+"loop": true,
+"name": &"Small_Awake",
+"speed": 6.0
+}]
+
+[node name="Pig" type="AnimatedSprite2D" unique_id=1604655906]
+sprite_frames = SubResource("SpriteFrames_vl8cx")
+animation = &"Small"
+frame_progress = 0.18771365
+script = ExtResource("2_pigscript")
